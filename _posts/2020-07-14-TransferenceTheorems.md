@@ -1104,14 +1104,14 @@ $$
 where $C \in \RR$ is a constant.
 
 The proof of both these results are fairly technical in nature, and not
-covered in this post! However, both these results are based on a more
-fundamental result by Banaszczyk, which was used by Micciancio and Regev
-[^MR07] in their work on worst-case to average-case reduction of lattice
-problems (which I'll cover in some future post). This result is also
-crucial for understanding smoothing parameter and its relation to LWE
-hardness. Because of its importance, I've named this result
-"Banaszczyk's hollowed center bound," even though this is not a widely
-used terminology.
+covered in this post! Both these results are based on a more fundamental
+result by Banaszczyk which is proved in the next subsection. (This
+result was also used by Micciancio and Regev [^MR07] in their work on
+worst-case to average-case reduction for lattice problems, which I'll
+cover in some future post. This result is also crucial for understanding
+smoothing parameter and its relation to LWE. Because of its importance,
+I've named this result "Banaszczyk's hollowed center bound," even though
+this is not a widely used terminology.)
 
 ### Banaszczyk's Theorem {#subsection--banaszczyk-transference-theorem}
 

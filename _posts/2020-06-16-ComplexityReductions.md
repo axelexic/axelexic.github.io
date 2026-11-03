@@ -45,11 +45,10 @@ randomized, quasi-polynomial reduction!</span>) </figurecaption>
 </figure>
 
 This chart is taken from [^AR05] with the following change: Khot's
-seminal `GapSVP`{: .lowercap }$_{\gamma}$ inapproximability result
-[^K05], where $\gamma(n) \le 2^{(\log n)^{1/2 - \epsilon}}$ was proved
-to be inapproximable, has been updated with Haviv-Regev's
-inapproximability result from [^HR11] where
-$\gamma(n) \le n^{c/\log \log n}$.
+seminal `GapSVP`{: .lowercap }$_{\gamma}$ result [^K05], where
+$\gamma(n) \le 2^{(\log n)^{1/2 - \epsilon}}$ was proved to be
+inapproximable, has been updated with Haviv-Regev's result from [^HR11]
+with $\gamma(n) \le n^{c/\log \log n}$.
 
 ## <span class="mathsf">SVP</span> and <span class="mathsf">CVP</span> Problem Instances {#section--svp-cvp-instances}
 ---
