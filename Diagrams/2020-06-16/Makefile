@@ -19,7 +19,7 @@ DVISVGM  := dvisvgm
 LATEX_FLAGS   := -interaction=nonstopmode -file-line-error -outdir=$(BUILD)
 PDFLATEXFLAGS := $(LATEX_FLAGS)
 DVILATEXFLAGS := $(LATEX_FLAGS)
-DVISVGMFLAGS  := --no-fonts --optimize=all,-remove-clippath --exact-bbox --bbox=$(BORDER) --libgs=/opt/homebrew/lib/libgs.dylib
+DVISVGMFLAGS  := --no-fonts --optimize=all --exact-bbox --bbox=$(BORDER) --libgs=/opt/homebrew/lib/libgs.dylib
 
 # Fail early if required tools are missing
 ifeq (, $(shell command -v $(DVILATEX) 2> /dev/null))

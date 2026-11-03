@@ -50,3 +50,4 @@ exclude:
   - package.json
   - package-lock.json
   - scripts/render-math.mjs
+  - Diagrams
