@@ -1,0 +1,10 @@
+\begin{tikzcd}[arrows=-latex, column sep=huge, row sep=huge, %
+                cells={nodes={font=\large}},      %
+                every label/.append style={font=\large} ]
+  \{0,1\}^* \arrow[dr, "\mathsf{enc}", thick, draw=sectionColor]
+              \arrow[dd, "f\quad"', thick, draw=sectionColor]
+  & \\
+  & \mathcal{C} \arrow[loop right, "\mathsf{eval}(f{,}\cdot)", brandColor, distance=5em, thick]
+                \arrow[dl, "\mathsf{dec}", draw=sectionColor, thick] \\
+  \{0,1\}^* &
+\end{tikzcd}
