@@ -23,6 +23,7 @@ module SemanticFencedBlocks
   }.freeze
 
   UNNUMBERED_TYPES = %w[claim note proof].freeze
+  COLLAPSIBLE_TYPES = %w[aside notation example examples exercise].freeze
   TABLE_CAPTION_PARAGRAPH = /
     (?<table><table\b[^>]*>.*?<\/table>)
     \s*
@@ -107,13 +108,7 @@ module SemanticFencedBlocks
         next
       end
 
-      output.concat(
-        if block_type == "aside"
-          render_aside_block(indent, info, body, seen_ids, fallback_counts)
-        else
-          render_semantic_block(indent, block_type, info, body, seen_ids, fallback_counts)
-        end
-      )
+      output.concat(render_semantic_block(indent, block_type, info, body, seen_ids, fallback_counts))
       index = closing_index + 1
     end
 
@@ -155,55 +150,63 @@ module SemanticFencedBlocks
     section_id = section_id_for(metadata.fetch(:id), block_type, title, seen_ids, fallback_counts)
     anchor_label = title.empty? ? BLOCK_TYPES.fetch(block_type) : title
     title_markup = title.empty? ? "" : "<span class=\"semantic-block-title-text\">(#{title})</span>"
-    numbering_class = UNNUMBERED_TYPES.include?(block_type) ? "unnumbered" : "numbered"
+    numbering_class = block_type == "aside" || UNNUMBERED_TYPES.include?(block_type) ? "unnumbered" : "numbered"
+    block_tag = block_type == "aside" ? "aside" : "section"
+
+    if COLLAPSIBLE_TYPES.include?(block_type)
+      open_attribute = metadata.fetch(:open) ? " open" : ""
+
+      return [
+        "#{indent}<#{block_tag} id=\"#{CGI.escapeHTML(section_id)}\" class=\"semantic-block #{block_type} #{numbering_class}\" markdown=\"block\">\n",
+        "#{indent}<details class=\"semantic-block-details\"#{open_attribute} markdown=\"block\">\n",
+        "#{indent}<summary class=\"semantic-block-title\"><a class=\"semantic-block-anchor\" href=\"##{CGI.escapeHTML(section_id)}\" aria-label=\"Link to #{CGI.escapeHTML(anchor_label)}\"></a>#{title_markup}</summary>\n",
+        "\n",
+        *body,
+        "\n",
+        "#{indent}</details>\n",
+        "#{indent}<div class=\"semantic-block-print-content\" markdown=\"block\">\n",
+        "\n",
+        *body,
+        "\n",
+        "#{indent}</div>\n",
+        "#{indent}</#{block_tag}>\n"
+      ]
+    end
 
     [
-      "#{indent}<section id=\"#{CGI.escapeHTML(section_id)}\" class=\"semantic-block #{block_type} #{numbering_class}\" markdown=\"block\">\n",
+      "#{indent}<#{block_tag} id=\"#{CGI.escapeHTML(section_id)}\" class=\"semantic-block #{block_type} #{numbering_class}\" markdown=\"block\">\n",
       "#{indent}<h5 class=\"semantic-block-title\"><a class=\"semantic-block-anchor\" href=\"##{CGI.escapeHTML(section_id)}\" aria-label=\"Link to #{CGI.escapeHTML(anchor_label)}\"></a>#{title_markup}</h5>\n",
       "\n",
       *body,
       "\n",
-      "#{indent}</section>\n"
-    ]
-  end
-
-  def render_aside_block(indent, info, body, seen_ids, fallback_counts)
-    metadata = parse_info(info)
-    title = metadata.fetch(:title)
-    aside_id = section_id_for(metadata.fetch(:id), "aside", title, seen_ids, fallback_counts)
-    anchor_label = title.empty? ? "Aside" : title
-    title_markup = title.empty? ? "" : "<span class=\"semantic-block-title-text\">(#{title})</span>"
-
-    [
-      "#{indent}<aside id=\"#{CGI.escapeHTML(aside_id)}\" class=\"semantic-block aside unnumbered\" markdown=\"block\">\n",
-      "#{indent}<details class=\"semantic-block-details\" markdown=\"block\">\n",
-      "#{indent}<summary class=\"semantic-block-title\"><a class=\"semantic-block-anchor\" href=\"##{CGI.escapeHTML(aside_id)}\" aria-label=\"Link to #{CGI.escapeHTML(anchor_label)}\"></a>#{title_markup}</summary>\n",
-      "\n",
-      *body,
-      "\n",
-      "#{indent}</details>\n",
-      "#{indent}<div class=\"semantic-block-print-content\" markdown=\"block\">\n",
-      "\n",
-      *body,
-      "\n",
-      "#{indent}</div>\n",
-      "#{indent}</aside>\n"
+      "#{indent}</#{block_tag}>\n"
     ]
   end
 
   def parse_info(info)
     stripped = info.to_s.strip
     explicit_id = nil
+    open = false
 
-    stripped = stripped.sub(/\s*\{#([A-Za-z][A-Za-z0-9_-]*)\}\s*\z/) do
-      explicit_id = Regexp.last_match(1)
-      ""
-    end.strip
+    options_match = stripped.match(/\s*\{([^{}]*)\}\s*\z/)
+    if options_match
+      options = options_match[1].split
+      id_options = options.grep(/\A#[A-Za-z][A-Za-z0-9_-]*\z/)
+      valid_options = options.all? do |option|
+        option == "open" || option.match?(/\A#[A-Za-z][A-Za-z0-9_-]*\z/)
+      end
+
+      if valid_options && id_options.length <= 1
+        explicit_id = id_options.first&.delete_prefix("#")
+        open = options.include?("open")
+        stripped = stripped[0...options_match.begin(0)].strip
+      end
+    end
 
     bracketed_title = stripped.match(/\A\[(.*)\]\z/)
     title = bracketed_title ? bracketed_title[1].strip : stripped
 
-    { id: explicit_id, title: title }
+    { id: explicit_id, open: open, title: title }
   end
 
   def section_id_for(explicit_id, block_type, title, seen_ids, fallback_counts)

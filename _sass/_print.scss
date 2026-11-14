@@ -137,12 +137,15 @@ $print-font-family: Cambria, Georgia, "Times New Roman", Times, serif;
     page-break-inside: avoid;
   }
 
-  .post-content .aside .semantic-block-details > :not(summary) {
-    display: none !important;
-  }
-
-  .post-content .aside .semantic-block-print-content {
-    display: block !important;
+  .post-content {
+    .aside, .notation, .example, .examples, .exercise {
+        .semantic-block-details > :not(summary) {
+            display: none !important;
+        }
+        .semantic-block-print-content {
+            display: block !important;
+        }
+    }
   }
 
   .post-content .semantic-block {

@@ -105,71 +105,71 @@ $semantic-block-title-color : var(--section-title-color);
     color: $semantic-block-title-color;
 }
 
-.post-content .algorithm > .semantic-block-title::before {
+.post-content .algorithm .semantic-block-title::before {
     content: "Algorithm:";
 }
 
-.post-content .aside > .semantic-block-details > .semantic-block-title::before {
+.post-content .aside .semantic-block-title::before {
     content: "Aside:";
 }
 
-.post-content .assumption > .semantic-block-title::before {
+.post-content .assumption .semantic-block-title::before {
     content: "Assumption:";
 }
 
-.post-content .claim > .semantic-block-title::before {
+.post-content .claim .semantic-block-title::before {
     content: "Claim:";
 }
 
-.post-content .reduction > .semantic-block-title::before {
+.post-content .reduction .semantic-block-title::before {
     content: "Reduction:";
 }
 
-.post-content .corollary > .semantic-block-title::before {
+.post-content .corollary .semantic-block-title::before {
     content: "Corollary:";
 }
 
-.post-content .definition > .semantic-block-title::before {
+.post-content .definition .semantic-block-title::before {
     content: "Definition:";
 }
 
-.post-content .example > .semantic-block-title::before {
+.post-content .example .semantic-block-title::before {
     content: "Example:";
 }
 
-.post-content .examples > .semantic-block-title::before {
+.post-content .examples .semantic-block-title::before {
     content: "Examples:";
 }
 
-.post-content .exercise > .semantic-block-title::before {
+.post-content .exercise .semantic-block-title::before {
     content: "Exercise:";
 }
 
-.post-content .lemma > .semantic-block-title::before {
+.post-content .lemma .semantic-block-title::before {
     content: "Lemma:";
 }
 
-.post-content .note > .semantic-block-title::before {
+.post-content .note .semantic-block-title::before {
     content: "Note:";
 }
 
-.post-content .notation > .semantic-block-title::before {
+.post-content .notation .semantic-block-title::before {
     content: "Notation:";
 }
 
-.post-content .problem > .semantic-block-title::before {
+.post-content .problem .semantic-block-title::before {
     content: "Problem:";
 }
 
-.post-content .remark > .semantic-block-title::before {
+.post-content .remark .semantic-block-title::before {
     content: "Remark:";
 }
 
-.post-content .theorem > .semantic-block-title::before {
+.post-content .theorem .semantic-block-title::before {
     content: "Theorem:";
 }
 
-.post-content .proof > .semantic-block-title::before {
+.post-content .proof .semantic-block-title::before {
     content: "Proof:";
 }
 
@@ -249,7 +249,7 @@ dd:last-child  > .proof-end:last-of-type {
     text-underline-offset: 3px;
 }
 
-.post-content .semantic-block > dl > dt
+.post-content .semantic-block dl > dt
  {
     margin-left: math.ceil(math.div($spacing-unit, 2));
     text-decoration: none;
