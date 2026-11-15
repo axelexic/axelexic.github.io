@@ -226,7 +226,7 @@ dd:last-child  > .proof-end:last-of-type {
 }
 
 
-.post-content .semantic-block dl {
+.post-content  dl {
     display: grid;
     grid-template-columns: max-content 1fr;
     column-gap: math.ceil(math.div($spacing-unit, 2));
@@ -234,7 +234,7 @@ dd:last-child  > .proof-end:last-of-type {
     margin: math.ceil(math.div($spacing-unit, 3)) 0;
 }
 
-.post-content .semantic-block dl dt {
+.post-content dl dt {
     float: none;
     clear: none;
     counter-reset: semantic-block-dd;
@@ -249,7 +249,7 @@ dd:last-child  > .proof-end:last-of-type {
     text-underline-offset: 3px;
 }
 
-.post-content .semantic-block dl > dt
+.post-content  dl > dt
  {
     margin-left: math.ceil(math.div($spacing-unit, 2));
     text-decoration: none;
@@ -257,28 +257,28 @@ dd:last-child  > .proof-end:last-of-type {
 }
 
 
-.post-content .semantic-block dl dt::after {
+.post-content  dl dt::after {
     content: ": ";
 }
 
-.post-content .semantic-block dl dd {
+.post-content  dl dd {
     grid-column: 2;
     margin: 0;
     min-width: 0;
 }
 
-.post-content .semantic-block dl dd + dd {
+.post-content  dl dd + dd {
     text-indent: 0;
 }
 
-.post-content .semantic-block dl dt:has(+ dd + dd) + dd,
-.post-content .semantic-block dl dd + dd {
+.post-content  dl dt:has(+ dd + dd) + dd,
+.post-content  dl dd + dd {
     padding-left: 1.5em;
     position: relative;
 }
 
-.post-content .semantic-block dl dt:has(+ dd + dd) + dd::before,
-.post-content .semantic-block dl dd + dd::before {
+.post-content dl dt:has(+ dd + dd) + dd::before,
+.post-content dl dd + dd::before {
     color: $semantic-block-desc-color;
     content: counter(semantic-block-dd) ".";
     counter-increment: semantic-block-dd;
@@ -287,8 +287,8 @@ dd:last-child  > .proof-end:last-of-type {
     position: absolute;
 }
 
-.post-content .semantic-block dl dt > blockquote:not(.details),
-.post-content .semantic-block dl dd > blockquote:not(.details) {
+.post-content  dl dt > blockquote:not(.details),
+.post-content  dl dd > blockquote:not(.details) {
     border-left: 0;
     color: inherit;
     margin: 0;
@@ -296,23 +296,23 @@ dd:last-child  > .proof-end:last-of-type {
     background-color: transparent;
 }
 
-.post-content .semantic-block dl dt > blockquote:not(.details) > :first-child,
-.post-content .semantic-block dl dd > blockquote:not(.details) > :first-child {
+.post-content  dl dt > blockquote:not(.details) > :first-child,
+.post-content  dl dd > blockquote:not(.details) > :first-child {
     margin-top: 0;
 }
 
-.post-content .semantic-block dl dt > blockquote:not(.details) > :last-child,
-.post-content .semantic-block dl dd > blockquote:not(.details) > :last-child {
+.post-content  dl dt > blockquote:not(.details) > :last-child,
+.post-content  dl dd > blockquote:not(.details) > :last-child {
     margin-bottom: 0;
 }
 
-.post-content .semantic-block dl dd:has(> blockquote.details) {
+.post-content  dl dd:has(> blockquote.details) {
     grid-column: 1 / -1;
     margin: 0;
     padding-left: 0;
 }
 
-.post-content .semantic-block dl dd > blockquote.details {
+.post-content  dl dd > blockquote.details {
     margin-left: 0;
     margin-right: 0;
 }
@@ -339,38 +339,49 @@ dd:last-child  > .proof-end:last-of-type {
     border-left-color: $proof-border-color;
     background-color: semantic-block-background($proof-border-color, 95%);}
 
-.post-content .semantic-block .details {
+.post-content .details {
     margin-top: math.floor(math.div($spacing-unit, 4));
     margin-left: $spacing-unit;
-    margin-right: math.floor(math.div($spacing-unit, 2));
+    margin-right: $spacing-unit;
     margin-bottom: 1rem;
     padding: math.floor(math.div($spacing-unit, 2));
     border-radius: math.floor(math.div($spacing-unit, 2));
-    background-color: rgb(from var(--semantic-block-active-border-color) r g b / 5%);
+    background-color: rgb(from var(--blockquote-color) r g b / 5%);
 
     hr {
         border: none;
         height: 1px;
+        background-color: var(--blockquote-color);
+    }
+}
+
+.post-content .details:last-of-type {
+    margin-bottom: 0px;
+}
+
+.post-content blockquote.details {
+    border-left: 0;
+    color: inherit;
+    border-left: none;
+}
+
+.post-content .details > :first-child {
+    margin-top: 0;
+}
+
+.post-content .details > :last-child {
+    margin-bottom: 0;
+}
+
+.post-content .semantic-block .details {
+    background-color: rgb(from var(--semantic-block-active-border-color) r g b / 5%);
+    margin-right: math.floor(math.div($spacing-unit, 2));
+
+    hr{
         background-color: var(--semantic-block-active-border-color);
     }
 }
 
-.post-content .semantic-block .details:last-of-type {
-    margin-bottom: 0px;
-}
-
-.post-content .semantic-block blockquote.details {
-    border-left: 0;
-    color: inherit;
-}
-
-.post-content .semantic-block .details > :first-child {
-    margin-top: 0;
-}
-
-.post-content .semantic-block .details > :last-child {
-    margin-bottom: 0;
-}
 
 @include media-query($on-palm) {
     .post-content .semantic-block {
@@ -384,7 +395,7 @@ dd:last-child  > .proof-end:last-of-type {
         margin-left: math.div($spacing-unit, 2);
     }
 
-    .post-content .semantic-block .details {
+    .details {
         margin-left: math.div($spacing-unit, 2);
         margin-right: 0;
         padding-left: math.div($spacing-unit, 3);
