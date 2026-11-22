@@ -34,6 +34,8 @@ $site-title-color: $brand-color;
 $section-title-color: #0808f8;
 $site-title-font:  "PT Serif", "Helvetica", serif, ariel, sans-serif;
 $section-title-font: "PT Serif", "Helvetica", serif, ariel, sans-serif;
+$monospace-font-names: 'PT Mono', 'Consolas', 'Menlo', 'Monaco', 'Courier New', monospace;
+$math-alt-accent-color: $section-title-color;
 
 @mixin media-query($device) {
     @media screen and (max-width: $device) {

@@ -1,5 +1,5 @@
 # Site settings
-title: In praise of randomness
+title: Cryptography from The Book
 email: axelexic@gmail.com
 description: Website of Yogesh Swami delving into the theoretical and practical aspects of Cryptography, Zero-Knowledge Proofs, Interactive Oracle Proofs, SNARKS, MPC and FHE schemes.
 baseurl: ""
@@ -25,7 +25,6 @@ giscus:
   theme: "axelexic"
   lang: "en"
   loading: "lazy"
-  input_position: "top"
 
 # Build settings
 markdown: kramdown

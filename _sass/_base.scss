@@ -9,6 +9,7 @@
   --site-title-color : #{$site-title-color};
   --post-title-color : #{$section-title-color};
   --math-accent: var(--brand-color);
+  --math-alt-accent: #{$math-alt-accent-color};
 
   // Section and subsection coloring
   --section-title-color : #{$section-title-color};
@@ -607,6 +608,11 @@ mjx-container[jax="CHTML"] mjx-merror {
   width: 1.383em;
 }
 
+.mathtt {
+  font-family: $monospace-font-names;
+}
+
+
 .mathcal {
   font-family: MJX-NCM-ZERO, MJX-NCM-C;
   font-size: 1.1em;
@@ -615,10 +621,6 @@ mjx-container[jax="CHTML"] mjx-merror {
 // Use sparingly which is why names are long
 .centered-text {
   text-align: center;
-}
-
-.highlighted-text {
-  color: var(--math-accent);
 }
 
 .larger-font {
@@ -690,16 +692,16 @@ a.youtube:hover::after {
   font-size: inherit !important;
 }
 
-mjx-container .math-accent {
+.math-accent {
   color: var(--math-accent);
 }
 
-mjx-container .math-normal {
-  color: $text-color;
+.math-normal {
+  color: var(text-color);
 }
 
-mjx-container .math-alt-accent {
-  color: var(--section-title-color);
+.math-alt-accent {
+  color: var(--math-alt-accent);
 }
 
 

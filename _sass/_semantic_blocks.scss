@@ -173,6 +173,10 @@ $semantic-block-title-color : var(--section-title-color);
     content: "Proof:";
 }
 
+.post-content .untagged .semantic-block-title::before {
+    content: none;
+}
+
 .proof-end {
     margin-bottom: 2rem;
 }
