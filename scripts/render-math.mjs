@@ -5,7 +5,13 @@ const request = JSON.parse(input);
 
 await MathJax.init({
   loader: {
-    load: ["input/tex", "output/chtml", "[tex]/html", "[tex]/color"],
+    load: [
+      "input/tex",
+      "output/chtml",
+      "[tex]/html",
+      "[tex]/color",
+      "[tex]/centernot",
+    ],
   },
   startup: {
     typeset: false,
@@ -18,7 +24,7 @@ await MathJax.init({
       ["$$", "$$"],
       ["\\[", "\\]"],
     ],
-    packages: { "[+]": ["html", "color"] },
+    packages: { "[+]": ["html", "color", "centernot"] },
     processEscapes: true,
     processEnvironments: true,
     processRefs: true,
@@ -53,9 +59,9 @@ await MathJax.init({
       highlight: ["\\class{math-accent}{#1}", 1],
       althighlight: ["\\class{math-alt-accent}{#1}", 1],
       normalcolor: ["\\class{math-normal}{#1}", 1],
-      textsc: ['\\class{lowercap}{\\text{#1}}', 1],
-      Pr: ['\\underset{#1}{\\mathbf{Pr}}\\left[{#2}\\right]', 2],
-      prob: ['\\mathbf{Pr}_{#1}\\left[{#2}\\right]', 2, ""],
+      textsc: ["\\class{lowercap}{\\text{#1}}", 1],
+      Pr: ["\\underset{#1}{\\mathbf{Pr}}\\left[{#2}\\right]", 2],
+      prob: ["\\mathbf{Pr}_{#1}\\left[{#2}\\right]", 2, ""],
     },
   },
   output: {
@@ -91,9 +97,14 @@ async function renderExpressions(items) {
   const adaptor = MathJax.startup.adaptor;
 
   return items.map((item) => {
-    const wrapper = adaptor.getElement(`#${wrapperId(item.id)}`, document.document);
+    const wrapper = adaptor.getElement(
+      `#${wrapperId(item.id)}`,
+      document.document,
+    );
     if (!wrapper) {
-      throw new Error(`MathJax output wrapper is missing for expression ${item.id}`);
+      throw new Error(
+        `MathJax output wrapper is missing for expression ${item.id}`,
+      );
     }
 
     return {
@@ -106,7 +117,10 @@ async function renderExpressions(items) {
 async function renderDocument({ html, preamble }) {
   const document = await typesetDocument(html, preamble);
   const adaptor = MathJax.startup.adaptor;
-  const macros = adaptor.getElement("#mathjax-server-preamble", document.document);
+  const macros = adaptor.getElement(
+    "#mathjax-server-preamble",
+    document.document,
+  );
   if (macros) {
     adaptor.remove(macros);
   }
@@ -125,7 +139,9 @@ async function renderDocument({ html, preamble }) {
 }
 
 function fontURLsFrom(styles) {
-  const urls = styles.matchAll(/url\(\s*["']?([^"')]+\.woff2(?:\?[^"')]+)?)["']?\s*\)/g);
+  const urls = styles.matchAll(
+    /url\(\s*["']?([^"')]+\.woff2(?:\?[^"')]+)?)["']?\s*\)/g,
+  );
   return [...new Set([...urls].map((match) => match[1]))];
 }
 

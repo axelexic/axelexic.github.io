@@ -1,7 +1,7 @@
 <script>
   window.MathJax = {
     loader: {
-      load: ["[tex]/html", "[tex]/color"],
+      load: ["[tex]/html", "[tex]/color", "[tex]/centernot"],
     },
     tex: {
       inlineMath: { "[+]": [["$", "$"]] },
@@ -13,7 +13,7 @@
       processEnvironments: true,
       processRefs: true,
       tags: "ams",
-      packages: { "[+]": ["html", "color"] },
+      packages: { "[+]": ["html", "color", "centernot"] },
       // if you update the macros, don't forget to update
       // axelexic.github.io/scripts/render-math.mjs
       macros: {
@@ -29,7 +29,7 @@
         ccp: "{\\mathsf{P}}",
         NP: "{\\mathsf{NP}}",
         coNP: "{\\mathsf{coNP}}",
-        pspace : "{\\mathsf{PSPACE}}",
+        pspace: "{\\mathsf{PSPACE}}",
         np: "{\\mathsf{NP}}",
         PRIMES: "{\\mathsf{PRIMES}}",
         poly: ["\\mathsf{poly}"],
@@ -37,26 +37,26 @@
         round: ["{\\left \\lfloor {#1} \\right \\rceil }", 1],
         floor: ["{\\left \\lfloor {#1} \\right \\rfloor }", 1],
         ceil: ["{\\left \\lceil {#1} \\right \\rceil }", 1],
-        fractional : ["{\u27E6 {#1} \u27E7 }", 1],
+        fractional: ["{\u27E6 {#1} \u27E7 }", 1],
         braket: ["{\\left \\langle {#1} \\right \\rangle }", 1],
         bra: ["{\\left \\langle {#1} \\right |}", 1],
         ket: ["{\\left | {#1} \\right \\rangle }", 1],
-        braces : ["{\\lbrace {#1} \\rbrace }", 1],
-        lrbraces : ["{\\left \\lbrace {#1} \\right \\rbrace }", 1],
+        braces: ["{\\lbrace {#1} \\rbrace }", 1],
+        lrbraces: ["{\\left \\lbrace {#1} \\right \\rbrace }", 1],
         highlight: ["\\class{math-accent}{#1}", 1],
         althighlight: ["\\class{math-alt-accent}{#1}", 1],
         normalcolor: ["\\class{math-normal}{#1}", 1],
-        textsc: ['\\class{lowercap}{\\text{#1}}', 1],
-        Pr: ['\\underset{#1}{\\mathbf{Pr}}\\left[{#2}\\right]', 2],
-        prob: ['\\mathbf{Pr}_{#1}\\left[{#2}\\right]', 2, ""],
-      }
+        textsc: ["\\class{lowercap}{\\text{#1}}", 1],
+        Pr: ["\\underset{#1}{\\mathbf{Pr}}\\left[{#2}\\right]", 2],
+        prob: ["\\mathbf{Pr}_{#1}\\left[{#2}\\right]", 2, ""],
+      },
     },
     options: { enableMenu: false },
     output: {
       mtextInheritFont: true,
       merrorInheritFont: true,
       linebreaks: {
-        inline: false
+        inline: false,
       },
     },
     svg: {
@@ -64,4 +64,7 @@
     },
   };
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+></script>
