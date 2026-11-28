@@ -155,7 +155,7 @@ correctly.)
 
 Given a `true`{: .lowercap } `R1CS`{:.mathsf} instance $\xbb$ $:=$
 $(\A,\B, \C)$, the goal of the prover is to convince a verifier that
-it _knows_ a witness $\vec{w} $\highlight{\in}$ $\Fq^m$, such that _for all_ rows:
+it _knows_ a witness $\vec{w}$ $\highlight{\in}$ $\Fq^m$, such that _for all_ rows:
 $(\A\cdot\vec{w})_i$ $\highlight{\circ}$ $(\B\cdot \vec{w})_i$
 $\highlight{=}$ $(\C\cdot \vec{w})_i$  holds. However, succinctness
 prevents a verifier from checking each row individually! Therefore, the
@@ -261,7 +261,7 @@ and the prover initiates the protocol as follows:
 > {: style="margin-bottom:0px;"}
 > <hr style="margin-top:0px"/>
 > $\P \althighlight{\longrightarrow} \V$
->   : Prover computes
+>   : The prover computes
       $$
         f_1(X) \highlight{:=} \sum_{\;\vec{b}_i\;\highlight{\in}\;\braces{0,1}^{s - \highlight{1}}} f(X, \vec{b})\quad \highlight{\in}\;\Fx{d}[X]
       $$
@@ -804,7 +804,7 @@ $\mathcal{P} \althighlight{\longrightarrow} \mathcal{V}$
     wants at any step.
 
 $\mathcal{V} \althighlight{\longrightarrow} \mathcal{P}$
-  : Verifier samples a random challenge $\vec{r}$
+  : The verifier samples a random challenge $\vec{r}$
     $\highlight{\xleftarrow{\$}}$ $\Fq^s$ and sends $\vec{r}$ to the
     prover.
 
@@ -819,7 +819,7 @@ $\mathcal{P} \althighlight{\longrightarrow} \mathcal{V}$
     verifier.
 
 $\mathcal{V} \althighlight{\longrightarrow} \mathcal{P}$
-  : Verifier checks if
+  : The verifier checks if
     $$
        v_A\cdot v_B \highlight{\stackrel{?}{=}} v_C
     $$
@@ -1027,7 +1027,7 @@ pictorial description):
 {: style="margin-bottom:0px" }
 <hr style="margin-top:0px;">
 
-`Goal`{: .bul #section--naive-spartan-successful-attempt-setup-goal }: Prover $\mathcal{P}$ wants to convince the verifier
+`Goal`{: .bul #section--naive-spartan-successful-attempt-setup-goal }: The prover $\mathcal{P}$ wants to convince the verifier
 $\mathcal{V}$ that $\mathcal{Q}(\vec{\tau})$ is identically zero on the
 entire domain $\Fq^s$.
 
@@ -1056,7 +1056,7 @@ $\mathcal{P} \althighlight{\longrightarrow} \mathcal{V}$
 $\mathcal{V} \althighlight{\longrightarrow} \mathcal{P}$
   : The verifier samples $\vec{r}_\tau$ $\highlight{\xleftarrow{\$}}$
     $\Fq^s$ uniformly at random and sends it to the prover.
-    Verifier expects the prover to use Sumcheck to prove the claim:
+    The verifier expects the prover to use Sumcheck to prove the claim:
     $$
         0
         \highlight{\stackrel{?}{=}}
@@ -1158,8 +1158,8 @@ $$
     s\cdot\frac{3}{|\Fq|}
 $$
 
-Assuming the PCS scheme has soundness loss of $\delta$, by union bound
-the total cheating probability of the Prover is limited to
+Assuming the `PCS`{:.mathsf } scheme has soundness loss of $\delta$, by union bound
+the total cheating probability of the prover is limited to
 $$
     s\cdot \frac{3}{|\Fq|} + \delta
 $$
@@ -1174,7 +1174,7 @@ Prover
     complexity of the prover.
 
 Verifier
-  : For the Verifier, the time complexity is dominated by PCS opening
+  : For the Verifier, the time complexity is dominated by `PCS`{:.mathsf } opening
     proof verification. Even though the verifier locally computes
     $\eq(\vec{r}_\Sigma, \vec{r}_\tau)$, because of the multiplicative
     nature of $\eq$, it can be computed efficiently in $O(s)=O(\log m)$
@@ -1203,8 +1203,8 @@ $$
 
 However, unlike in naïve Spartan, the prover cannot validate the final
 Sumcheck claims directly using a PCS. Instead, the prover and verifier
-run a second, _batched_ Sumcheck, followed by _four_ PCS openings, to
-complete the validation. (If the PCS supports
+run a second, _batched_ Sumcheck, followed by _four_ `PCS`{:.mathsf } openings, to
+complete the validation. (If the `PCS`{:.mathsf } supports
 efficient batching, the four opening proofs can be batched too).
 
 The following protocol describes the message exchange between an honest
@@ -1366,7 +1366,7 @@ $\V \althighlight{\longrightarrow} \odot $
                 &
         \end{array}
     $$
-    Concretely, the Verifier locally computes
+    Concretely, the verifier locally computes
     $$
     E = \eq(\vec{r}_\Sigma,\vec{r}_\tau)
     $$
@@ -1387,7 +1387,8 @@ $\V \althighlight{\longrightarrow} \odot $
     $$
     </div>
 
-The protocol continues to Sumcheck-2 ...
+The protocol continues to
+[Sumcheck-2](#subsection--spartan-full-sumcheck-2-exec) ...
 </div>
 
 After performing the above validation, the prover's claim about
@@ -1502,7 +1503,7 @@ claim. To do that, it uses the polynomial commitments it sent at the
 beginning of the protocol to compute
 $M_{\vec{r}_\Sigma}(\vec{r}_y,r_A,r_B,r_C)$.
 
-### PCS Opening and Final Validation {#subsection--spartan-full-final-validation}
+### <span class="mathsf">PCS</span> Opening and Final Validation {#subsection--spartan-full-final-validation}
 
 <div class="details claim-end" markdown="1"
      id="subsection--spartan-full-sumcheck-2-final-validation">
@@ -1548,9 +1549,9 @@ $\mathcal{P} \althighlight{\leftleftarrows} \prod \althighlight{\rightrightarrow
     </div>
 
 $\V \althighlight{\longrightarrow} \odot $
-  : Finally, to complete the final validation check of
-    \eqref{spartan-full-sumcheck-2-final-g-check} the verifier
-    checks if
+  : Finally, to complete the final validation in
+    \eqref{spartan-full-sumcheck-2-final-g-check}, the verifier checks
+    if
     $$
         \begin{array}{rll}
         G'
