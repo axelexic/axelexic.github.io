@@ -1,8 +1,12 @@
 {
     "cSpell.words": [
+        "ACFY",
         "althighlight",
         "approximability",
         "Arithmetization",
+        "arithmetize",
+        "arithmetized",
+        "arithmetizing",
         "bijective",
         "bilinearity",
         "bitdecomp",
@@ -17,6 +21,8 @@
         "distinguishers",
         "dotprod",
         "eqref",
+        "figurecaption",
+        "Hadamard",
         "Haviv",
         "Homomorphic",
         "homomorphically",
@@ -32,8 +38,10 @@
         "mathsf",
         "multilinear",
         "multiplicatively",
+        "PIOP",
         "pmatrix",
         "polylog",
+        "polylogarithmic",
         "polynomially",
         "pseudorandomness",
         "Regev's",
@@ -41,6 +49,7 @@
         "samplable",
         "scriptsize",
         "setsep",
+        "Shamir",
         "stib",
         "stibmat",
         "stibvec",
@@ -48,13 +57,12 @@
         "sublinear",
         "subring",
         "subsubsection",
-        "sublinear",
-        "subring",
         "Sumcheck",
         "surjective",
         "unital",
         "uvec",
-        "vectwo"
+        "vectwo",
+        "widetilde"
     ],
     "cSpell.enabledFileTypes": {
         "markdown": true
