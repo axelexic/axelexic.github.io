@@ -82,7 +82,7 @@ To prove that $\dual{\L}$ is a rank-$m$ lattice, we need to prove that
    and
 3. The rank of $\dual{\L}$ is $m$.
 
-> <span class="highlighted-text">Dual is an additive subgroup</span>
+> <span class="math-accent">Dual is an additive subgroup</span>
 > {: style="padding-bottom:1px;margin-bottom:0px;"}
 > <hr style="margin-top:0pt;"/>
 >
@@ -100,7 +100,7 @@ To prove that $\dual{\L}$ is a rank-$m$ lattice, we need to prove that
 > {:.claim-end}
 {:.details  #proof--dual-is-a-subgroup}
 
-> <span class="highlighted-text">Dual is discrete</span>
+> <span class="math-accent">Dual is discrete</span>
 > {: style="padding-bottom:1px;margin-bottom:0px;"}
 > <hr style="margin-top:0pt;"/>
 >
@@ -148,7 +148,7 @@ To prove that $\dual{\L}$ is a rank-$m$ lattice, we need to prove that
 > {:.claim-end}
 {:.details    #proof--dual-is-discrete}
 
-> <span class="highlighted-text">Dual rank equals primal rank</span>
+> <span class="math-accent">Dual rank equals primal rank</span>
 > {: style="padding-bottom:1px;margin-bottom:0px;" }
 > <hr style="margin-top:0pt;"/>
 >
@@ -442,11 +442,11 @@ We first prove the forward implication: If $[\L:\L'] < \infty$ then $\mathsf{ran
 >
 >       Conversely, we need to show that $\span{\L} \subseteq \span{\L'}$.
 >
->       `Claim`{:.bul .highlighted-text #proof--finite-ndx-eq-rank-claim}:
+>       `Claim`{:.bul .math-accent #proof--finite-ndx-eq-rank-claim}:
         If $\vec{x} \in \L$, then
         $\href{#proof--finite-ndx-eq-rank-d}{d}\cdot \vec{x} \in \L'$.
 >
->       `Proof`{:.bul .highlighted-text}: Let
+>       `Proof`{:.bul .math-accent}: Let
         $\vec{x} + \L' \in \highlight{\L/\L'}$ be a coset
         representative of $\vec{x}$ in $\L/\L'$. Since the order of
         $\L/\L' = d$, by [Lagrange theorem](https://en.wikipedia.org/wiki/Lagrange%27s_theorem_(group_theory)){: target="_blank"}
@@ -518,9 +518,9 @@ $[\L:\L'] < \infty.$
         To prove that $\phi$ is bijective, we will separately prove that
         it's injective and surjective.
 >
->       `Claim-1`{:.bul .highlighted-text}: $\phi$ is injective.
+>       `Claim-1`{:.bul .math-accent}: $\phi$ is injective.
 >
->        `Proof`{:.bul .highlighted-text}: Suppose $\phi(\highlight{\vec{x}} + \L')$
+>        `Proof`{:.bul .math-accent}: Suppose $\phi(\highlight{\vec{x}} + \L')$
         $=$ $\phi(\highlight{\vec{y}} + \L')$. That means,
         $\vec{x}^* = \vec{y}^*$ $\highlight{\implies}$
         $\vec{x} - \vec{x}^\dagger = \vec{y} - \vec{y}^\dagger$
@@ -534,9 +534,9 @@ $[\L:\L'] < \infty.$
         and $\phi$ is injective.
 >       {:.claim-end}
 >
->       `Claim-2`{:.bul .highlighted-text}: $\phi$ is surjective.
+>       `Claim-2`{:.bul .math-accent}: $\phi$ is surjective.
 >
->        `Proof`{:.bul .highlighted-text}: Suppose
+>        `Proof`{:.bul .math-accent}: Suppose
             $\vec{x} \in \P(\B) \cap \L$, then by definition
             $\vec{x} \in \L$ and $\phi(\vec{x} + \L') = \vec{x}$ since
             $\vec{x}^\dagger = \vec{0}$. Therefore, for each
@@ -618,7 +618,7 @@ $$
    \dual{(\L)} \highlight{\subseteq} \dual{(\L')}\quad\text{and}\quad  \L/\L' \highlight{\cong} \dual{(\L')}/\dual{\L}
 $$
 
-`Corollary`{:.bul .lowercap .highlighted-text #corollary--primal-dual-isomorphic-quotient-groups}: Since
+`Corollary`{:.bul .lowercap .math-accent #corollary--primal-dual-isomorphic-quotient-groups}: Since
 $\L/\L' \highlight{\cong} \dual{(\L')}/\dual{\L}$ $\highlight{\implies}$
 $[\L:\L'] \highlight{=} [\dual{(\L')} : \dual{\L}]$.
 
@@ -747,7 +747,7 @@ $$
 $$
 provided the sum converges!
 
-`Examples`{:.bul .lowercap .highlighted-text}:
+`Examples`{:.bul .lowercap .math-accent}:
 
 
 * When $A := \braces{\vec{x}}$ (i.e., consists of a single
@@ -802,11 +802,11 @@ To prove this result, we prove two well-known auxiliary results
 which the reader might already be familiar with (and whose proofs
 can safely be skipped).
 
-> `Claim-1`{:.bul .highlighted-text #gaussian-measure-is-finite-claim-1}:
+> `Claim-1`{:.bul .math-accent #gaussian-measure-is-finite-claim-1}:
     $\forall \vec{x}, \vec{y} \in \RR^n:\;$
     $\abs{\vec{x} - \vec{y}}^2 \ge \frac{1}{2}\abs{\vec{x}}^2 - \abs{\vec{y}}^2$.
 > <hr/>
-> `Proof`{:.bul .highlighted-text}: For all $\vec{x}, \vec{y} \in \RR^n$, $\abs{\vec{x} - 2\cdot \vec{y}}^2 \ge 0$
+> `Proof`{:.bul .math-accent}: For all $\vec{x}, \vec{y} \in \RR^n$, $\abs{\vec{x} - 2\cdot \vec{y}}^2 \ge 0$
    $\highlight{\implies}$ $-2\dotprod{\vec{x}, \vec{y}}$ $\ge$ $-\frac{1}{2}\abs{\vec{x}}^2 - 2\abs{\vec{y}}^2$ therefore
   $$
     \begin{aligned}
@@ -819,12 +819,12 @@ can safely be skipped).
 >
 {:.details}
 
-> `Claim-2`{:.bul .highlighted-text #gaussian-measure-is-finite-claim-2}: If $\B \in \RR^{n\times n}$ is non-singular, then
+> `Claim-2`{:.bul .math-accent #gaussian-measure-is-finite-claim-2}: If $\B \in \RR^{n\times n}$ is non-singular, then
    $\exists\,\gamma \in \RR_{>0}$ such that
    $\forall \vec{y} \in \RR^n:\; \abs{\B\cdot \vec{y}}^2 \ge \gamma^2\abs{\vec{y}}^2$.
 > <hr/>
 >
-> `Proof`{:.bul .highlighted-text}: Let $\G := \B^\top\B$ be the Gram
+> `Proof`{:.bul .math-accent}: Let $\G := \B^\top\B$ be the Gram
     matrix of $\B$. Then by construction, $\G$ is symmetric
     ($\G^\top = \G$) and
     [positive-definite](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/){: target="_blank"}
@@ -942,7 +942,7 @@ $$
 $$
 where $\det(\L)$ is the volume of any parallelepiped of $\L$.
 
-`Corollary`{:.bul .highlighted-text .lowercap #poisson-summation-corollary}: $\rho_{s}(\L) = \frac{s^n}{\det(\L)} \rho_{1/s}(\dual{\L})$.
+`Corollary`{:.bul .math-accent .lowercap #poisson-summation-corollary}: $\rho_{s}(\L) = \frac{s^n}{\det(\L)} \rho_{1/s}(\dual{\L})$.
 
 ```
 
@@ -1215,12 +1215,12 @@ $$
 These inequalities are proved separately as different claims below:
 
 >
-> `Claim-1`{:.bul .highlighted-text #proof--banaszczyk-hollowed-center-bound-claim-1}:
+> `Claim-1`{:.bul .math-accent #proof--banaszczyk-hollowed-center-bound-claim-1}:
     $\forall s \highlight{>} 1$ and $\forall\,\vec{t}$ $\in$ $\RR^n\highlight{:}\;$
     $s^n\href{#notation--gaussian-measure-variance-one}{\rho(\L)}$
     $\highlight{>}$ $\rho_s(\L+\vec{t})$.
 > <hr/>
-> `Proof`{:.bul .highlighted-text #proof--banaszczyk-hollowed-center-bound-proof-1}:  By [Poisson summation formula](#theorem--primal-dual-gaussian-mass),
+> `Proof`{:.bul .math-accent #proof--banaszczyk-hollowed-center-bound-proof-1}:  By [Poisson summation formula](#theorem--primal-dual-gaussian-mass),
 >   $$
         \begin{array}{rlll}
         \rho_s(\L+\vec{t}) &=& \frac{s^n}{\det(\L)}
@@ -1242,11 +1242,11 @@ These inequalities are proved separately as different claims below:
 {:.details .claim-end }
 
 >
-> `Claim-2`{:.bul .highlighted-text #proof--banaszczyk-hollowed-center-bound-claim-2}:
+> `Claim-2`{:.bul .math-accent #proof--banaszczyk-hollowed-center-bound-claim-2}:
     $\forall c, s > 0 \in \RR$ and $\forall \vec{t} \in \RR^n\highlight{:}\;$ $\rho_s\left(\mathcal{U}_\vec{t}\right)$ $\highlight{>}$
         $e^{\left[\pi (1-\frac{1}{s^2})c^2\right]^n}\cdot\href{#notation--gaussian-measure-variance-one}{\rho\left(\mathcal{U}_\vec{t}\right)}$
 >  <hr/>
->   `Proof`{:.bul .highlighted-text #proof--banaszczyk-hollowed-center-bound-proof-1}:
+>   `Proof`{:.bul .math-accent #proof--banaszczyk-hollowed-center-bound-proof-1}:
     By definition
     $$
         \begin{array}{rcll}

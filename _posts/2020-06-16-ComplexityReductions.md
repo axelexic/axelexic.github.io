@@ -952,7 +952,7 @@ $$
 \end{equation}
 $$
 
-> `Claim`{: .bul .highlighted-text #bhle-reverse-claim }: If the system of linear Diophantine equations in
+> `Claim`{: .bul .math-accent #bhle-reverse-claim }: If the system of linear Diophantine equations in
    [$(A1)$](#bhle-eqn-a1), [$(A)$](#bhle-eqn-a), [$(B)$](#bhle-eqn-b), [$(C)$](#bhle-eqn-c), and [$(D)$](#bhle-eqn-d) have a non-trivial solution, i.e.,
    $y_{(i,j)}\in [\kappa]$
    with **not all** $y_{(i,j)} = 0$, then
@@ -962,7 +962,7 @@ $$
 {:.details}
 
 >
-> `Proof`{: .bul .highlighted-text #bhle-reverse-claim-proof}:
+> `Proof`{: .bul .math-accent #bhle-reverse-claim-proof}:
   By [$(A)$](#bhle-eqn-a) and [$(A1)$](#bhle-eqn-a1)
   $$ \begin{array}{rclr}
   y_{(i,1)} + y_{(i,3)} &=& -y_{(i-1,2)} - y_{(i-1,4)}, & \text{for } 2 \le i \le n\; \text{and}\\
