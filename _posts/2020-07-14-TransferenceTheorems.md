@@ -491,7 +491,7 @@ $[\L:\L'] < \infty.$
 >       If $\vec{x} \in \L$, then
         $\vec{x} \in \span{\L'}$ because
         $\span{\L'}\highlight{=} \span{\L}$ therefore there exist
-        [unique]({% post_url 2020-06-16-ComplexityReductions %}#algo--cvp-exhaustive-search-step-2)
+        unique
         $\cssId{proof--finite-ndx-eq-rank-only-if-part-x-star}{\vec{x}^*} \in \P(\B)$ and $\vec{x}^\dagger \in \L'$ such that
 >        $$
             \vec{x} = \vec{x}^* + \vec{x}^\dagger\;\highlight{\implies}\;
@@ -876,7 +876,7 @@ $$
 \forall\,\vec{t} \in \RR^n, \text{and } \forall\,\vec{z} \in \ZZ^n \subseteq \RR^n:\;\abs{\B\cdot\vec{z} - \vec{t}} \highlight{\ge} \frac{1}{2}\abs{\B\vec{z}} - \abs{\vec{t}} \highlight{\ge} \frac{\gamma^2}{2}\abs{\vec{z}} - \abs{\vec{t}}.
 $$
 Define $a := \frac{\pi}{2}\frac{\gamma^2}{s^2} \in \RR_{>0}$, and let
-$\href{ {% post_url 2020-06-16-ComplexityReductions %}#algo--cvp-exhaustive-search-step-2}{\vec{t} = \vec{t}^* + \B\cdot\vec{z}^\dagger}$
+$\vec{t} = \vec{t}^* + \B\cdot\vec{z}^\dagger$
 where $\vec{t}^* \in \P(\B)$ and $\vec{z}^\dagger \in \ZZ^n$ then
 $$
   \begin{array}{rcll}

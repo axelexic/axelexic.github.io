@@ -207,7 +207,7 @@ Input
   : A target vector $\vec{t} \in \ZZ^n$.
 
 Output
-  : A lattice vector $\vec{x} \in \L$ such that $\forall\,\vec{y} \in \L:\; \abs{x} \le \gamma(n)\cdot \abs{y}$.
+  : A lattice vector $\vec{x} \in \L$ such that $\abs{\vec{t} - \vec{x}} \le \gamma(n)\cdot \Delta(\vec{t}, \L)$.
 ```
 
 ```Problem [<span class="lowercap">GapCVP$_\gamma$</span>] {#problem--GapCVP}
@@ -1257,8 +1257,6 @@ Finally, by assumption $\vec{z}^\star \neq \vec{0}$, but
 since $z_{n+1} = 0 \highlight{\implies} \vec{z} \neq \vec{0}$.
 ```
 
-<!-- ### [<span class="lowercap">Search-SVP$|_{\ell_p}$</span>]({% post_url 2020-06-08-LatticesBasicDefinitions %}/#problem--shortest-vector-problem) is $\NP$-Hard -->
-
 ### [<span class="lowercap">Search-CVP</span>](#problem--search-cvp) reduces to [<span class="lowercap">Decisional-CVP</span>](#problem--decisional-cvp) {#subsection-search-cvp-to-decisional-cvp-reduction}
 
 ```Remark
@@ -1408,73 +1406,23 @@ Algorithm
 
   `Note`{: .bul}: The precision threshold $\frac{1}{2^{O(n^c)}}$
   determines the running time of this algorithm.
+
 ```
 
 Given $d^\dagger$, any $\vec{x} \in \L(\B)$ that lies in the
 $n$-dimensional sphere of radius $d^\dagger$ centered around $\vec{t}$
 is a valid solution to `Search-CVP`{: .lowercap}. How many lattice
 vectors are exactly $d^\dagger$ distance away from $\vec{t}$? There are
-$2^n$ corners of the parallelepiped, so in the worst case, each one of
-the $2^n$ corners could be a potential candidate. This leads to the
-following trivial exhaustive search algorithm with a worst case running
-time of $O(2^n)$.
+$2^n$ corners of the parallelepiped, so even in the best case (i.e., the
+lattice bases are almost orthogonal to each other), any one of those
+$2^n$ corners could be a potential candidate.
 
-```Algorithm [CVP Exhaustive Search] {#algo--cvp-exhaustive-search}
-
-Input
-  : A _non-singular_ basis matrix $\B \in \ZZ^{n \times n}$ representing
-    a full-rank [integral lattice]({% post_url 2020-06-08-LatticesBasicDefinitions %}#integral-lattice-remark) $\L(\B)$.
-  : A target vector $\vec{t} \in \QQ^n$
-  : Distance $d^\dagger = \Delta(\vec{t}, \L(\B))$ and a precision threshold $O(1/2^c)$
-
-Output
-  : $\vec{x} \in \L(\B)$ such that $\abs{\vec{t} - \vec{x}} = d^\dagger$
-
-The algorithm works as follows:
-
-> 1. Since $\vec{t} \in \QQ^n$ and $\B \in \ZZ^{n\times n} \subseteq \QQ^{n\times n}$ is
-     non-singular, it can be uniquely written as an element of
-     $\textsf{span}_\QQ(\B)$, i.e.,
-     $$
-        \forall i \in 1\cdots n,\;\exists! q_i\in\QQ:\; \vec{t} = q_1\vec{b}_1 + \cdots + q_n\vec{b}_n.
-     $$
->
-> 2. `Let`{: #algo--cvp-exhaustive-search-step-2} $\fractional{q_i} := q_i - \floor{q_i} \in [0,1) \subseteq \QQ$ denote the
-     fractional part of $q_i$. Compute the target vector within the parallelepiped
-     $$ \vec{t}^* = \fractional{q_1}\vec{b}_1 + \cdots + \fractional{q_n}\vec{b}_n \in \P(\B)
-     $$
->
->
-> 3. `for`{: .bul #algo--cvp-exhaustive-search-step-3} $ i \leftarrow 0 \cdots (2^n - 1)$ `do`{: .bul}
->
->      * Bit decompose $i$ as $\braces{i_1,\cdots, i_n} \in \{0,1\}^n $ (that is
->          $i = \sum_{j=1}^{n} i_j2^{j-1}$).
->
->      * Let $ \vec{x}_i^* := i_1\vec{b}_1 + i_2\vec{b}_2 + \cdots + i_n\vec{b}_n \in \L(\B)$
->         and compute $\mu_i = \abs{\vec{t}^* - \vec{x}_i^*}$
->
->      * `If`{: .bul} $|\mu_i - d^\dagger| < \frac{1}{2^c}$ `break`{: .bul}.
->
-> 4. Compute the final closest vector as
->    $$ \vec{x} = \vec{x}_i^* + \sum_{j=1}^n \floor{q_j}\vec{b}_j$$
->    and `return`{: .bul} $\vec{x}$.
-{: .details }
-
-The loop in [step-3](#algo--cvp-exhaustive-search-step-3) enumerates all
-lattice vectors on the corners the parallelepiped. Since $d^\dagger$ is
-guaranteed to be within $O(1/2^c)$ of $\Delta(\vec{t}, \L(\B))$, the loop
-terminates on the first corner $\vec{x}_i^*$ that's roughly $d^\dagger$
-away from $\vec{t}^*$. The final closest lattice vector is then obtained
-by adding the lattice-translate of the parallelepiped in which $\vec{t}$
-resides.
-```
-
-The exhaustive search algorithm above _does not_ lead to a polynomial
-time reduction. As alluded before, a better strategy to get a polynomial
-time reduction is to transform `Search-CVP`{: .lowercap} into an
-$\alpha$`-BDD`{: .lowercap} instance, and then use Babai's nearest plane
-algorithm to exactly solve $\alpha$`-BDD`{: .lowercap}. These two steps
-are described in next two subsections:
+Therefore, the exhaustive search algorithm above _will not_ lead to a
+polynomial time reduction. As alluded before, a better strategy to get a
+polynomial time reduction is to transform `Search-CVP`{: .lowercap} into
+an $\alpha$`-BDD`{: .lowercap} instance, and then use Babai's nearest
+plane algorithm to exactly solve $\alpha$`-BDD`{: .lowercap}. These two
+steps are described in the next two subsections:
 
 #### `Search-CVP`{: .lowercap} reduces to $\alpha$`-BDD`{: .lowercap}
 
@@ -1504,7 +1452,7 @@ Oracle
     outputs unique $\vec{x} \in \L(\C)$ closest to $\vec{s} \in \QQ^n$, provided
     $\frac{\Delta(\vec{s}, \L(\C))}{\lambda_1(\C)} < \alpha$,
     where $\lambda_1(\C)$ is the length of shortest non-zero vector in $\L(\C)$,
-    $\C \in \ZZ^{n\times n}$ and $0 \le \alpha < \frac{1}{2}$.
+    and $\C \in \ZZ^{n\times n}$, $0 \le \alpha < \frac{1}{2}$.
 
 Algorithm
   : We first describe the high level ideas of the reduction:
@@ -1609,19 +1557,15 @@ Algorithm
       $2^k\B = [2^k\vec{b}_1,\cdots, 2^k\vec{b}_n]$ and
       $$\alpha(\vec{t}^{\overbrace{*\cdots *}^{\text{k times}}}, 2^k\B) = \frac{1}{2^k}\alpha(\vec{t}, \B).$$
 
-      Unfortunately, the solver doesn't know $\lambda_1(\B)$! To address
-      that, let $L = \min_{1 \le i \le n}\{ \abs{\vec{b}_i } \}$
-      be the length of the shortest basis vector of $\B$. By definition,
-      $\lambda_1(\B) \le L$, therefore
-      $$
-        \frac{\Delta(\vec{t}, \L(\B))}{L} \le \frac{\Delta(\vec{t}, \L(\B))}{\lambda_1(\B)} \highlight{\implies} \frac{d^\dagger}{2^k\cdot L} = \frac{\Delta(\vec{t}^{\overbrace{*\cdots *}^{\text{k times}}}, \L(\B^{\overbrace{*\cdots *}^{\text{k times}}}))}{2^k\cdot L} \le \frac{\Delta(\vec{t}^{\overbrace{*\cdots *}^{\text{k times}}}, \L(\B^{\overbrace{*\cdots *}^{\text{k times}}}))}{2^k\cdot \lambda_1(\B)}.
-      $$
-
-      Therefore, to ensure $\widehat{\alpha}(\vec{t}^{\overbrace{*\cdots *}^{\text{k times}}}, 2^k\cdot \B) < \alpha$ it's sufficient to iterate the above steps
-      $k$-times, where
+      Unfortunately, the solver doesn't know $\lambda_1(\B)$! However,
+      as an integral lattice $\lambda_1(\B) \ge 1$, therefore to ensure
+      that
+      $\widehat{\alpha}(\vec{t}^{\overbrace{*\cdots *}^{\text{k times}}}, 2^k\cdot \B) < \alpha$
+      even in the worst case, it's sufficient to iterate the above steps
+      $k$-times, such that
       $$
         \begin{equation}
-        k \ge \ceil{ \log_2 \left( \frac{d^\dagger}{\alpha \cdot L} \right ) }
+        k \ge \floor{ \log_2 \left( \frac{d^\dagger}{\alpha} \right )  } + 1.
         \label{cvp-to-bdd-iteration-count}
         \end{equation}
       $$
@@ -1632,7 +1576,7 @@ Algorithm
       Substituting this value of $\alpha$ in
       \eqref{cvp-to-bdd-iteration-count} leads to
       $$
-        k \ge \ceil{ \log_2(1 + 2^{n/2}) + \log_2(d^\dagger / L) } \in O(n).
+        k \ge \floor{ \log_2(1 + 2^{n/2}) + \log_2(d^\dagger) } + 1 \in O(n).
       $$
 
 <figure id="fig--cvpsearch-to-decision-reduction">
